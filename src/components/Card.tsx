@@ -14,5 +14,10 @@ export default function Card({ rubrik, children }: CardProps) {
   void styles;
   void rubrik;
   void children;
-  return <div>Card kommer här</div>;
+  return (
+    <section className={styles.card}>
+      {rubrik && <h2>{rubrik}</h2>}
+      {children}
+    </section>
+  )
 }
