@@ -8,6 +8,9 @@
 //   - <StatusBadge ledig={pryl.ledig} />
 //   - <Button disabled={!pryl.ledig}>Låna</Button>
 import type { Pryl } from "../types.ts";
+import { formatPris } from "../utils/format.ts";
+import StatusBadge from "./StatusBadge.tsx"
+import Button from "./Button.tsx"
 
 type PrylKortProps = {
   pryl: Pryl;
@@ -15,5 +18,15 @@ type PrylKortProps = {
 
 export default function PrylKort({ pryl }: PrylKortProps) {
   void pryl;
-  return <div>PrylKort kommer här</div>;
+  return (
+    <article>
+      <div></div>
+      <h3>{pryl.namn}</h3>
+      <p>{pryl.kategori}</p>
+      <p>Ägare: {pryl.agare}</p>
+      <p>{formatPris(pryl.prisPerDag)} per dag</p>
+      <StatusBadge ledig={pryl.ledig} />
+      <Button disabled={!pryl.ledig}>Låna</Button>
+    </article>
+  )
 }
